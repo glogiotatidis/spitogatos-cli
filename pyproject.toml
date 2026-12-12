@@ -1,0 +1,30 @@
+[project]
+name = "spitogatos-cli"
+version = "0.1.0"
+description = "Spitogatos.gr real-estate search in the terminal (agent-first JSON)"
+readme = "README.md"
+requires-python = ">=3.10"
+# Stdlib-only by default. Add httpx/beautifulsoup4 only for complex HTML.
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+curl = ["curl-cffi>=0.7"]
+browser = ["playwright>=1.40"]
+
+[project.scripts]
+spitogatos = "spitogatos_cli.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["spitogatos_cli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-m 'not live'"
+markers = [
+    "live: hits www.spitogatos.gr; needs network and SPITOGATOS_LIVE=1",
+]
